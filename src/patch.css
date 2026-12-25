@@ -1,60 +1,46 @@
-#krm-ticker,#krm-fab,#krm-toast{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;box-sizing:border-box;z-index:2147483000}
+/* Invisible mobile stability & latency polish for krillion.io/party.
+   Zero custom UI elements. Zero changes to default graphics, colors, fonts, or layout chrome. */
 
-/* Latency & scroll-jank fixes (only active when enabled so bypass restores 100% stock CSS) */
-html[data-krm-enabled="true"] .pf-root,
-html[data-krm-enabled="true"] .ds-dock,
-html[data-krm-enabled="true"] .ds-dive-btn,
-html[data-krm-enabled="true"] .ds-input,
-html[data-krm-enabled="true"] .pf-root button,
-html[data-krm-enabled="true"] .pf-root a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-html[data-krm-enabled="true"][data-krm-mode="round"],
-html[data-krm-enabled="true"][data-krm-mode="round"] body,
-html[data-krm-enabled="true"][data-krm-mode="round"] .pf-root{overscroll-behavior:none}
-html[data-krm-enabled="true"] .ds-hud,
-html[data-krm-enabled="true"] .pf-status,
-html[data-krm-enabled="true"] .ds-dock{contain:layout style}
+html[data-krm-party="true"],
+html[data-krm-party="true"] body {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
 
-/* Native-styled slim Used-Answers Ticker (single 32px row collapsed, 96px drawer expanded) */
-#krm-ticker{position:fixed;display:none;background:#0b1526eb;color:#e8f1ff;border:1px solid #1b3050;border-radius:8px;padding:0 6px;height:32px;align-items:center;gap:6px;overflow:hidden;box-shadow:0 2px 10px #02050c80}
-#krm-ticker.visible{display:flex}
-#krm-ticker.expanded{flex-direction:column;align-items:stretch;height:auto;max-height:96px;padding:4px 7px;gap:4px}
-#krm-ticker .krm-head{display:flex;align-items:center;gap:5px;flex:none;white-space:nowrap}
-#krm-ticker.expanded .krm-head{width:100%;justify-content:space-between}
-#krm-ticker .krm-head-left{display:flex;align-items:center;gap:5px}
-#krm-ticker .krm-count{color:#4de3ff;font-size:11px;font-weight:800;letter-spacing:.04em}
-#krm-ticker .krm-badge{color:#ff9f43;font-size:11px;font-weight:800;letter-spacing:.03em}
-#krm-ticker .krm-badge:empty{display:none}
-#krm-ticker .krm-expand,#krm-fab{border:1px solid #1b3050;border-radius:6px;background:#0b1526cc;color:#e8f1ff;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;justify-content:center}
-#krm-ticker .krm-expand{height:22px;min-width:24px;padding:0 5px;font-size:11px;background:#101d33}
-#krm-ticker .krm-chips{display:flex;align-items:center;gap:5px;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#krm-ticker .krm-chips::-webkit-scrollbar{display:none}
-#krm-ticker.expanded .krm-chips{flex-wrap:wrap;align-items:flex-start;max-height:62px;overflow-y:auto;overflow-x:hidden}
-#krm-ticker .krm-chip{flex:none;white-space:nowrap;padding:2px 8px;border-radius:10px;background:#152941;border:1px solid #243f61;color:#e8f1ff;font-size:12px;line-height:1.25}
-#krm-ticker .krm-chip.match-exact{background:#ff9f43;border-color:#ffd166;color:#1b0f04;font-weight:800}
-#krm-ticker .krm-chip.match-prefix{background:#123850;border-color:#4de3ff;color:#b8f4ff}
-#krm-ticker .krm-empty{opacity:.65;font-size:11px;white-space:nowrap}
+/* Lock outer page scroll during active rounds so iOS Safari cannot rubber-band the viewport under the keyboard */
+html[data-krm-party="true"][data-krm-round="true"],
+html[data-krm-party="true"][data-krm-round="true"] body {
+  overflow: hidden !important;
+  height: 100% !important;
+}
 
-/* 1-tap safe bypass pill parked beside .ds-mute (top:70px right:60px) & .pf-chat-btn (top:70px right:10px) */
-#krm-fab{position:fixed;top:70px;right:108px;width:36px;height:30px;padding:0;font-size:11px;letter-spacing:.04em;box-shadow:0 0 0 2px #060d1ae6}
-#krm-fab[data-active="true"]{color:#4de3ff;border-color:#2b4f73}
-#krm-fab[data-active="false"]{color:#7d93b8;opacity:.8}
+/* Remove 300ms tap delay and tap flash without altering any visuals */
+html[data-krm-party="true"] .pf-root,
+html[data-krm-party="true"] .pf-root button,
+html[data-krm-party="true"] .pf-root a,
+html[data-krm-party="true"] .ds-dock,
+html[data-krm-party="true"] .ds-input,
+html[data-krm-party="true"] .ds-dive-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
 
-/* Subtle toast */
-#krm-toast{position:fixed;left:50%;top:64px;display:none;transform:translateX(-50%);padding:6px 12px;border-radius:14px;background:#0b1526f2;color:#e8f1ff;border:1px solid #2b4f73;font-size:12px;font-weight:700;pointer-events:none;white-space:nowrap}
-#krm-toast.show{display:block}
+/* Contain layout/style reflows on HUD/status/dock during rapid typing and visualViewport updates */
+html[data-krm-party="true"] .ds-hud,
+html[data-krm-party="true"] .pf-status,
+html[data-krm-party="true"] .ds-dock {
+  contain: layout style;
+}
 
-/* Visibility polish (zero default graphics changed) */
-html[data-krm-enabled="true"][data-krm-mode="round"] .pf-seat.hold .pf-name,
-html[data-krm-enabled="true"][data-krm-mode="round"] .pf-say.on.ok,
-html[data-krm-enabled="true"][data-krm-mode="round"] .pf-status{text-shadow:0 1px 2px #000,0 0 4px #000c}
-html[data-krm-enabled="true"][data-krm-mode="round"] .ds-dock.hot .ds-input{box-shadow:0 0 0 1.5px #ff5d8f,0 0 10px #ff5d8f88}
-html[data-krm-enabled="true"][data-krm-kb="open"][data-krm-short-vv="true"][data-krm-mode="round"] .ds-card{padding-top:7px;padding-bottom:7px}
-html[data-krm-ticker-visible="true"] .pf-status,
-html[data-krm-ticker-visible="true"] .ds-reject{transform:translateY(calc(-1 * var(--krm-ticker-lift,0px)))}
-html[data-krm-enabled="true"][data-krm-dup="exact"] .ds-input{border-color:#ff9f43!important;box-shadow:0 0 0 1.5px #ff9f43,0 0 10px #ff9f4380!important}
+/* While software keyboard is open, remove the 34px home-indicator safe-area padding that sits behind the keyboard */
+html[data-krm-party="true"][data-krm-kb="open"] .pf-root .ds-dock {
+  padding-bottom: 10px !important;
+}
 
-/* Zero iOS Safari auto-zoom on coarse pointers */
-@media (pointer:coarse){
-  html[data-krm-enabled="true"] .pf-root .ds-input,
-  html[data-krm-enabled="true"] .pf-chat-in input{font-size:max(16px,1em)}
+/* Prevent iOS Safari auto-zoom jump when focusing inputs on touch devices */
+@media (pointer: coarse) {
+  html[data-krm-party="true"] .pf-root .ds-input,
+  html[data-krm-party="true"] .pf-chat-in input {
+    font-size: max(16px, 1em);
+  }
 }
