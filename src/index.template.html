@@ -9,30 +9,32 @@
     :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#050a14;color:#e8f1ff}
     *{box-sizing:border-box}
     body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;background:#050a14}
-    .card{width:100%;max-width:420px;background:#0b1526;border:1px solid #1b3050;border-radius:18px;padding:24px 20px}
-    h1{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
-    p{margin:0 0 18px;color:#8fa6c2;font-size:14px;line-height:1.5}
-    .btn{display:block;width:100%;text-align:center;text-decoration:none;background:#ff5d8f;color:#12050b;font-weight:800;font-size:16px;padding:15px 16px;border-radius:12px}
+    .card{width:100%;max-width:400px;background:#0b1526;border:1px solid #1b3050;border-radius:16px;padding:22px 20px}
+    h1{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+    p{margin:0 0 16px;color:#8fa6c2;font-size:14px;line-height:1.45}
+    .btn{display:block;width:100%;text-align:center;text-decoration:none;background:#ff5d8f;color:#12050b;font-weight:800;font-size:16px;padding:14px 16px;border-radius:12px}
     .btn:active{opacity:.9}
-    ol{margin:20px 0 0;padding-left:20px;color:#b8cbe0;font-size:14px;line-height:1.6}
+    ol{margin:18px 0 0;padding-left:20px;color:#c7d8ea;font-size:14px;line-height:1.6}
     li+li{margin-top:6px}
     strong{color:#e8f1ff}
-    .meta{margin-top:18px;padding-top:14px;border-top:1px solid #15253f;color:#68809e;font-size:12px;display:flex;justify-content:space-between}
+    a.link{color:#4de3ff;text-decoration:none}
+    .meta{margin-top:16px;padding-top:12px;border-top:1px solid #15253f;color:#68809e;font-size:12px;display:flex;justify-content:space-between}
   </style>
 </head>
 <body>
   <main class="card">
     <h1>Krillion Party Mobile Fix</h1>
-    <p>Stops iOS Safari keyboard jumping, rubber-band scrolling, accidental keyboard drops, and send-button tap lag on <strong>krillion.io/party</strong>. Changes zero graphics.</p>
-    <a class="btn" href="./krillion-mobile-fix.user.js" download="krillion-mobile-fix.user.js">Download Script ({{BUNDLE_SIZE_KB}})</a>
+    <p>Stops keyboard screen-jumping and tap lag on <strong>krillion.io/party</strong>. Same graphics, no extras.</p>
+    <a class="btn" href="./krillion-mobile-fix.user.js">Install Script ({{BUNDLE_SIZE_KB}})</a>
     <ol>
-      <li>Install the free <strong>Userscripts</strong> app from the App Store (or Tampermonkey on Android).</li>
-      <li>Turn it on in <strong>Settings → Safari → Extensions → Userscripts</strong> and allow <strong>krillion.io</strong>.</li>
-      <li>Put the downloaded file into your Userscripts folder, then open <strong>krillion.io/party</strong>.</li>
+      <li>Install <a class="link" href="https://apps.apple.com/app/stay-for-safari/id1591620171"><strong>Stay</strong></a> (free on App Store).</li>
+      <li>Turn it on: <strong>Settings → Safari → Extensions → Stay</strong> → Allow <strong>krillion.io</strong>.</li>
+      <li>Tap <strong>Install Script</strong> above → tap <strong>Create / Save</strong> in Stay.</li>
+      <li>Open <a class="link" href="https://krillion.io/party"><strong>krillion.io/party</strong></a> and play.</li>
     </ol>
     <div class="meta">
       <span>v{{VERSION}} · auto-updates</span>
-      <span>Zero UI changes</span>
+      <span>No UI changes</span>
     </div>
   </main>
 </body>
