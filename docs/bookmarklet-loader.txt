@@ -1,0 +1,1 @@
+javascript:(()=>{const s=document.createElement('script');s.src="https://satya-sai-datla.github.io/krillion-party-mobile/krillion-mobile-fix.js"+'?t='+Date.now();document.body.appendChild(s)})()

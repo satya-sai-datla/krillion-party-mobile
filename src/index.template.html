@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050a14">
+  <title>Puffer Party · mobile fit</title>
+  <style>
+    :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#050a14;color:#eaf6ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#123253 0,#050a14 45%);min-height:100vh}
+    .wrap{max-width:680px;margin:auto;padding:24px 18px 42px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#4de3ff}.puffer{font-size:30px}.hero h1{font-size:clamp(34px,10vw,58px);line-height:.98;margin:18px 0 12px;letter-spacing:-.06em}.hero h1 span{color:#ff5d8f}.lede{color:#a9bfd2;line-height:1.5;margin:0 0 22px}.card{background:#0b1526;border:1px solid #18304a;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 14px 42px #0005}.card h2{font-size:18px;margin:0 0 6px}.eyebrow{color:#ffd166;font:11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}.meta{color:#7e9ab0;font-size:12px;margin:6px 0 16px}.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:13px;background:#ff5d8f;color:#170612;font-weight:800;font-size:16px;cursor:pointer;padding:12px 16px}.btn:active{transform:translateY(1px)}.btn.secondary{background:#132a42;color:#cbefff;border:1px solid #265070}.btn.ghost{background:transparent;color:#4de3ff;border:1px solid #24516a}.btn + .btn{margin-top:9px}.copy-state{min-height:17px;color:#ffd166;font:12px ui-monospace,monospace;text-align:center;margin:9px 0 0}.fallback{position:absolute;left:-10000px;width:1px;height:1px}.drag{display:block;color:#4de3ff;text-align:center;margin-top:14px;font-size:13px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.step-tab{padding:11px 8px;border-radius:11px;background:#07101d;border:1px solid #1e3850;color:#9bb2c5;text-align:center;font-size:12px;line-height:1.45}.step-tab strong{display:block;color:#fff;margin-bottom:3px}.choice{display:flex;gap:8px;margin-bottom:14px}.choice button{flex:1;border:1px solid #244661;background:#07101d;color:#96afc3;border-radius:10px;padding:9px;cursor:pointer}.choice button.active{border-color:#ff5d8f;color:#fff;background:#241528}.fine{font-size:12px;color:#89a4b9;line-height:1.5}.fine code{color:#ffd166}.preview{border-color:#295b70;background:linear-gradient(135deg,#0b1526,#102b3c)}.footer{color:#5c7890;text-align:center;font:11px ui-monospace,monospace;margin-top:22px}
+    @media(max-width:420px){.wrap{padding:20px 14px 34px}.card{padding:16px;border-radius:16px}.steps{gap:6px}.step-tab{font-size:11px}}
+  </style>
+</head>
+<body data-base-url="{{BASE_URL}}">
+  <main class="wrap">
+    <header class="hero"><div class="brand"><span class="puffer">🐡</span> Puffer Party / Mobile Fit v2</div><h1>Faster taps.<br><span>Clearer turns.</span></h1><p class="lede">A tiny mobile polish layer for Krillion: lower latency, better visibility, and 100% of the original game graphics preserved.</p></header>
+    <section class="card"><div class="eyebrow">What v2 changes</div><div class="steps"><div class="step-tab"><strong>⚡ Lower Latency</strong>Instant pointerdown SEND — no 300ms/finger-up delay. Keyboard stays locked while brushing the board, inputs stay at 16px to prevent iOS zoom, and rubber-band scroll jank is gone.</div><div class="step-tab"><strong>👀 Better Visibility</strong>Native-styled Used-Answers ticker, live <b>⚠ SAID</b> duplicate radar, peripheral <b>YOUR TURN</b> input glow, and a 1-tap <b>M+</b> bypass.</div></div><p class="fine" style="margin-bottom:0">The patch never replaces Krillion's card, reef, puffer, ring, or dock graphics.</p></section>
+    <section class="card" aria-labelledby="live-title">
+      <div class="eyebrow">Option A · recommended</div><h2 id="live-title">Live bookmarklet · auto-updates</h2><p class="meta">Copy once, then use it on any <code>krillion.io/party</code> round.</p>
+      <button class="btn" id="copy-live" type="button">Copy Bookmarklet</button><div class="copy-state" id="copy-state" aria-live="polite"></div>
+      <button class="btn secondary" id="copy-offline" type="button">Copy Offline Fallback</button><div class="copy-state" id="offline-state" aria-live="polite"></div>
+      <a class="drag" href="{{BOOKMARKLET_LOADER}}">Desktop: drag this link to your bookmarks →</a>
+      <div class="steps" aria-label="Bookmarklet steps"><div class="step-tab"><strong>iPhone Safari</strong>1. Bookmark any page<br>2. Edit bookmark &amp; paste<br>3. Open party &amp; tap bookmark</div><div class="step-tab"><strong>Android Chrome</strong>1. Bookmark any page<br>2. Edit bookmark &amp; paste<br>3. Open party &amp; tap bookmark</div></div>
+      <textarea class="fallback" id="copy-fallback" aria-label="Bookmarklet fallback"></textarea>
+    </section>
+    <section class="card"><div class="eyebrow">Option B · hands-free</div><h2>Auto-run every visit</h2><p class="fine">Install <a href="./krillion-mobile-fix.user.js" style="color:#4de3ff">the Userscript</a> with free iOS Safari <strong>Userscripts</strong> / <strong>Stay</strong>, or Tampermonkey / Violentmonkey on Android and desktop. It updates automatically when the hosted patch changes.</p></section>
+    <section class="card preview"><div class="eyebrow">Try before game time</div><h2>Interactive keyboard preview</h2><p class="fine">See the compact board, used-answer ticker, and keyboard fit without opening a real room.</p><a class="btn ghost" href="./simulator.html">Open Simulator →</a></section>
+    <footer class="footer">v{{VERSION}} · {{BUNDLE_SIZE_KB}} · made for the deep blue</footer>
+  </main>
+  <script>
+    const live={{BOOKMARKLET_LOADER_JS}};
+    const offline={{BOOKMARKLET_INLINE_JS}};
+    const copy=(value,button,state)=>{const done=()=>{const old=button.textContent;button.textContent='Copied!';state.textContent='Ready to paste into your bookmark.';setTimeout(()=>{button.textContent=old;state.textContent=''},1800)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(done).catch(()=>fallback(value,done))}else fallback(value,done)};
+    const fallback=(value,done)=>{const t=document.querySelector('#copy-fallback');t.value=value;t.focus();t.select();try{document.execCommand('copy');done()}catch(e){t.style.position='fixed';t.style.left='12px';t.style.top='12px';t.style.width='calc(100% - 24px)';t.style.height='130px';t.style.zIndex=9;alert('Copy failed. Long-press the selected bookmarklet and copy it.')}};
+    document.querySelector('#copy-live').onclick=()=>copy(live,document.querySelector('#copy-live'),document.querySelector('#copy-state'));
+    document.querySelector('#copy-offline').onclick=()=>copy(offline,document.querySelector('#copy-offline'),document.querySelector('#offline-state'));
+  </script>
+</body></html>
